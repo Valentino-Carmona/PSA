@@ -1,6 +1,6 @@
 # PSA — Módulo de Gestión de Proyectos
 
-![Java 17](https://img.shields.io/badge/Java-17-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=flat&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.0-6DB33F?style=flat&logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=flat&logo=postgresql&logoColor=white)
 ![BDD Cucumber](https://img.shields.io/badge/BDD-Cucumber-23D96C?style=flat&logo=cucumber&logoColor=white)
@@ -51,7 +51,7 @@ El proyecto sigue una **arquitectura en capas** organizada como microservicio RE
 
 | Capa | Tecnología |
 | :--- | :--- |
-| **Lenguaje** | Java 17 |
+| **Lenguaje** | Java 21 |
 | **Framework** | Spring Boot 3.5.0, Spring Data JPA, Spring Validation |
 | **Persistencia** | PostgreSQL (Neon), Flyway |
 | **Documentación API** | Springdoc OpenAPI / Swagger UI |
@@ -129,7 +129,7 @@ Estos números garantizan empíricamente que la arquitectura es robusta, resilie
 
 ### Prerrequisitos
 
-- Java 17 (JDK instalado y configurado en `PATH`)
+- Java 21 (JDK instalado y configurado en `PATH`)
 - Maven (se puede usar el wrapper `./mvnw` incluido)
 - Archivo `.env` con las credenciales de la base de datos (ver `.env.example`)
 
