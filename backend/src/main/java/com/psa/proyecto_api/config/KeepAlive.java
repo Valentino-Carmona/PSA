@@ -13,7 +13,7 @@ public class KeepAlive {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    @Scheduled(fixedRate = 60000)
+    @Scheduled(fixedRate = 60000, initialDelay = 60000)
     public void mantenerConexionActiva() {
         try {
             jdbcTemplate.queryForObject("SELECT 1", Integer.class);
