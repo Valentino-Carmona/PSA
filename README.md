@@ -34,7 +34,7 @@ El entorno desplegado incluye un usuario de demostración sembrado mediante la m
 
 ### Origen académico
 
-El proyecto nació como trabajo práctico colaborativo de 5 integrantes en la materia **Ingeniería de Software** de la **Universidad de Buenos Aires (FIUBA)**, con relevamiento semanal supervisado por Tomás Bruneleschi (PO) y Leonardo Felici (PM). Posteriormente, el repositorio fue evolucionado por Valentino Carmona con autenticación JWT, hardening defensivo, suite TDD/BDD con pruebas de mutación, frontend completo en React y optimización de arranque en frío para Render.
+El proyecto nació como trabajo práctico colaborativo de 5 integrantes en la materia **Ingeniería de Software** de la **Universidad de Buenos Aires (FIUBA)**, con relevamiento semanal supervisado por Tomás Bruneleschi (PO) y Leonardo Felici (PM). El repositorio académico original se encuentra en [ValentinoCarmonaS/squad_07_2025_1c](https://github.com/ValentinoCarmonaS/squad_07_2025_1c). Posteriormente, el proyecto fue evolucionado por Valentino Carmona en este repositorio con autenticación JWT, hardening defensivo, suite TDD/BDD con pruebas de mutación, frontend completo en React y optimización de arranque en frío para Render.
 
 ---
 
@@ -209,7 +209,7 @@ La interfaz quedará disponible en `http://localhost:5173` apuntando por defecto
 
 Desarrollado originalmente por el equipo del Squad 07 — Ingeniería de Software, FIUBA (2025):
 
-- **Valentino Carmona** — [github.com/Valentino-Carmona](https://github.com/Valentino-Carmona)
+- **Valentino Carmona** — [github.com/ValentinoCarmonaS](https://github.com/ValentinoCarmonaS)
 - Bruno Contreras
 - Juan S. Burgos
 - muribe
