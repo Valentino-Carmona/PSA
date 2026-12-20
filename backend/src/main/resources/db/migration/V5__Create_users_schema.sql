@@ -11,4 +11,4 @@ CREATE TABLE users (
 -- Insertar usuario admin por defecto (password = admin)
 -- Se recomienda cambiar en un entorno real. La clave está hasheada con BCrypt
 INSERT INTO users (id, first_name, last_name, email, password, role) 
-VALUES (gen_random_uuid(), 'Admin', 'PSA', 'admin@psa.com', '$2a$10$tZ9qQ0G3O5PzVq7A2v7rT.3H8X3Y8qQ0G3O5PzVq7A2v7rT.3H8X3', 'ROLE_ADMIN');
+VALUES (gen_random_uuid(), 'Admin', 'PSA', 'admin@psa.com', '$2a$10$RFPOMvIX1aB6fidGWmX2l.Ntr6qN8dFpv4iKwX.JY0fP4fJO670RW', 'ROLE_ADMIN');
