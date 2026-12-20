@@ -17,7 +17,7 @@ export const useAuthStore = create<AuthState>()(
       logout: () => set({ token: null, isAuthenticated: false }),
     }),
     {
-      name: 'casa-carmona-auth',
+      name: 'psa-auth',
     }
   )
 );

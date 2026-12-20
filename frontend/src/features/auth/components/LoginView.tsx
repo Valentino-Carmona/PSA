@@ -59,10 +59,10 @@ export const LoginView: React.FC = () => {
       >
         <Box sx={{ textAlign: 'center' }}>
           <Typography variant="h3" color="primary" gutterBottom>
-            CASA CARMONA
+            PSA PROYECTOS
           </Typography>
           <Typography variant="overline" sx={{ color: 'text.secondary', letterSpacing: '0.15em' }}>
-            Acceso al Sistema
+            Gestión de Proyectos
           </Typography>
         </Box>
 
