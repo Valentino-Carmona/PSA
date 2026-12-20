@@ -1,32 +1,54 @@
-# React + TypeScript + Vite
+# PSA Proyectos — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interfaz web SPA para el módulo de gestión de proyectos y tareas de PSA.
 
-Currently, two official plugins are available:
+- **Producción:** [https://psa-frontend-aisz.onrender.com](https://psa-frontend-aisz.onrender.com)
+- **API conectada:** [https://psa-backend-d6qk.onrender.com](https://psa-backend-d6qk.onrender.com)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack tecnológico
 
-## React Compiler
+- **Core:** React 19, TypeScript 6, Vite 8
+- **UI y estilos:** Material UI 9, Emotion
+- **Ruteo y estado:** TanStack Router, TanStack Query, Zustand
+- **Red y seguridad:** Axios (con interceptor JWT), DOMPurify
+- **Calidad:** Oxlint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades principales
 
-## Expanding the Oxlint configuration
+- **Autenticación JWT:** pantalla de ingreso (`/login`) con paneles de contexto demo, botón de autocompletado de credenciales (`admin@psa.com` / `admin`) y cierre de sesión automático ante respuestas `401`.
+- **Pre-warm silencioso del backend:** al montar `LoginView` dispara un `fetch` `no-cors` en segundo plano hacia `/swagger-ui/index.html` para despertar el backend en Render mientras el usuario ingresa sus credenciales.
+- **Dashboard de proyectos (`/`):** creación, edición, eliminación, filtros combinados (estado, tipo, etiquetas), alternancia entre vista lista y tablero Kanban.
+- **Detalle de proyecto (`/proyectos/$id`):** gestión de tareas en vista lista y Kanban, edición de horas estimadas, estados, etiquetas y asignación de recursos.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Estructura
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/
+├── components/              # ErrorBoundary, GlassCard, SuspenseLoader
+├── features/
+│   ├── auth/                # authApi y LoginView
+│   └── projects/            # APIs y vistas/modales de proyectos, tareas y etiquetas
+├── routes/                  # Rutas tipadas de TanStack Router (/, /login, /proyectos/$id)
+├── store/                   # useAuthStore (persistencia de sesión JWT)
+├── theme/                   # Configuración de tema MUI
+├── types/                   # Tipos TypeScript (auth, project, task)
+└── utils/                   # apiClient (Axios + interceptores)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Configuración y ejecución local
+
+Crear o editar `frontend/.env`:
+
+```bash
+VITE_API_URL=http://localhost:8080/api/v1
+```
+
+Comandos disponibles:
+
+```bash
+npm install        # Instala dependencias
+npm run dev        # Inicia servidor de desarrollo (http://localhost:5173)
+npm run lint       # Ejecuta Oxlint
+npm run build      # Verifica tipos (tsc -b) y genera build de producción en dist/
+npm run preview    # Previsualiza el build de producción
+```
