@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Button, TextField, Typography, Paper, Alert, Divider } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import { authApi } from '../api/authApi';
@@ -8,6 +8,15 @@ import type { LoginRequest } from '~types/auth';
 
 const DEMO_EMAIL = 'admin@psa.com';
 const DEMO_PASSWORD = 'admin';
+
+const getBackendWarmUpUrl = (): string => {
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1';
+  try {
+    return `${new URL(apiUrl).origin}/swagger-ui/index.html`;
+  } catch {
+    return 'http://localhost:8080/swagger-ui/index.html';
+  }
+};
 
 const sideCardSx = {
   p: 3.5,
@@ -26,6 +35,12 @@ export const LoginView: React.FC = () => {
   const [password, setPassword] = useState('');
   const login = useAuthStore((state) => state.login);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    fetch(getBackendWarmUpUrl(), { mode: 'no-cors', cache: 'no-store' }).catch(() => {
+      // Pre-warm silencioso para despertar el backend sin afectar la UI
+    });
+  }, []);
 
   const mutation = useMutation({
     mutationFn: (credentials: LoginRequest) => authApi.login(credentials),
