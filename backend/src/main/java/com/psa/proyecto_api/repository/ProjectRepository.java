@@ -48,6 +48,10 @@ public interface ProjectRepository extends JpaRepository<Project, Long>, JpaSpec
     List<Project> findProjectsEndingInDateRange(@Param("startDate") LocalDate startDate, 
                                                 @Param("endDate") LocalDate endDate);
     
+    // Verificar si existe un proyecto con el mismo nombre (unicidad global)
+    boolean existsByNameIgnoreCase(String name);
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
+
     // Verificar si existe un proyecto con el mismo nombre para un cliente
     boolean existsByClientIdAndName(Integer clientId, String name);
     

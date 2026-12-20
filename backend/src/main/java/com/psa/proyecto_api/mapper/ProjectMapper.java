@@ -89,6 +89,7 @@ public class ProjectMapper {
                 .id(project.getId())
                 .name(project.getName())
                 .clientId(project.getClientId())
+                .type(project.getType())
                 .status(project.getStatus())
                 .startDate(project.getStartDate())
                 .endDate(project.getEndDate())

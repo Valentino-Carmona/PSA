@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -74,6 +75,32 @@ class GlobalExceptionHandlerTest {
         assertNotNull(response.getBody());
         assertEquals(403, response.getBody().getStatus());
         assertEquals("Forbidden", response.getBody().getError());
+    }
+
+    @Test
+    void handleResourceConflictException_Returns409() {
+        ResourceConflictException ex = new ResourceConflictException("Nombre duplicado");
+
+        ResponseEntity<ErrorResponse> response = handler.handleResourceConflictException(ex, webRequest);
+
+        assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+        assertNotNull(response.getBody());
+        assertEquals(409, response.getBody().getStatus());
+        assertEquals("Conflict", response.getBody().getError());
+        assertEquals("Nombre duplicado", response.getBody().getMessage());
+    }
+
+    @Test
+    void handleAuthenticationException_Returns401() {
+        BadCredentialsException ex = new BadCredentialsException("Bad credentials");
+
+        ResponseEntity<ErrorResponse> response = handler.handleAuthenticationException(ex, webRequest);
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertNotNull(response.getBody());
+        assertEquals(401, response.getBody().getStatus());
+        assertEquals("Unauthorized", response.getBody().getError());
+        assertEquals("Credenciales inválidas", response.getBody().getMessage());
     }
 
     @Test

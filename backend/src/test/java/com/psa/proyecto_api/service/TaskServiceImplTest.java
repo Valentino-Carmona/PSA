@@ -5,6 +5,7 @@ import com.psa.proyecto_api.dto.request.UpdateTaskRequest;
 import com.psa.proyecto_api.dto.response.TaskResponse;
 import com.psa.proyecto_api.dto.response.TaskSummaryResponse;
 import com.psa.proyecto_api.exception.ProjectNotFoundException;
+import com.psa.proyecto_api.exception.ResourceConflictException;
 import com.psa.proyecto_api.exception.TaskNotFoundException;
 import com.psa.proyecto_api.mapper.TaskMapper;
 import com.psa.proyecto_api.model.Project;
@@ -36,7 +37,6 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class TaskServiceImplTest {
 
-    
     @Mock
     private TaskRepository taskRepository;
     @Mock
@@ -78,7 +78,9 @@ class TaskServiceImplTest {
     @Test
     void createTask_WhenProjectExists_ReturnsTaskResponse() {
         CreateTaskRequest request = new CreateTaskRequest();
+        request.setName("Test Task");
         when(projectRepository.findById(1L)).thenReturn(Optional.of(project));
+        when(taskRepository.existsByProjectIdAndNameIgnoreCase(1L, "Test Task")).thenReturn(false);
         when(taskMapper.toEntity(request, project)).thenReturn(task);
         when(taskRepository.save(task)).thenReturn(task);
         when(taskMapper.toResponse(task)).thenReturn(taskResponse);
@@ -88,6 +90,17 @@ class TaskServiceImplTest {
         assertNotNull(result);
         assertEquals(1L, result.getId());
         verify(taskRepository).save(task);
+    }
+
+    @Test
+    void createTask_WhenDuplicateNameInProject_ThrowsResourceConflictException() {
+        CreateTaskRequest request = new CreateTaskRequest();
+        request.setName("Test Task");
+        when(projectRepository.findById(1L)).thenReturn(Optional.of(project));
+        when(taskRepository.existsByProjectIdAndNameIgnoreCase(1L, "Test Task")).thenReturn(true);
+
+        assertThrows(ResourceConflictException.class, () -> taskService.createTask(1L, request));
+        verify(taskRepository, never()).save(any());
     }
 
     @Test
@@ -107,7 +120,35 @@ class TaskServiceImplTest {
         TaskResponse result = taskService.updateTask(1L, request);
 
         assertNotNull(result);
+        verify(taskRepository, never()).existsByProjectIdAndNameIgnoreCaseAndIdNot(any(), any(), any());
         verify(taskMapper).updateEntity(task, request);
+    }
+
+    @Test
+    void updateTask_WhenNewNameIsUnique_ReturnsUpdatedResponse() {
+        UpdateTaskRequest request = new UpdateTaskRequest();
+        request.setName("Updated Task");
+        when(taskRepository.findById(1L)).thenReturn(Optional.of(task));
+        when(taskRepository.existsByProjectIdAndNameIgnoreCaseAndIdNot(1L, "Updated Task", 1L)).thenReturn(false);
+        when(taskRepository.save(task)).thenReturn(task);
+        when(taskMapper.toResponse(task)).thenReturn(taskResponse);
+
+        TaskResponse result = taskService.updateTask(1L, request);
+
+        assertNotNull(result);
+        verify(taskMapper).updateEntity(task, request);
+        verify(taskRepository).save(task);
+    }
+
+    @Test
+    void updateTask_WhenDuplicateNameInProject_ThrowsResourceConflictException() {
+        UpdateTaskRequest request = new UpdateTaskRequest();
+        request.setName("Existing Task");
+        when(taskRepository.findById(1L)).thenReturn(Optional.of(task));
+        when(taskRepository.existsByProjectIdAndNameIgnoreCaseAndIdNot(1L, "Existing Task", 1L)).thenReturn(true);
+
+        assertThrows(ResourceConflictException.class, () -> taskService.updateTask(1L, request));
+        verify(taskRepository, never()).save(any());
     }
 
     @Test
@@ -176,7 +217,6 @@ class TaskServiceImplTest {
 
     @Test
     void deleteTask_WhenExists_DeletesSuccessfully() {
-        // Need to properly link task to project's task list so removeFromProject works
         project.getTasks().add(task);
         when(taskRepository.findById(1L)).thenReturn(Optional.of(task));
 

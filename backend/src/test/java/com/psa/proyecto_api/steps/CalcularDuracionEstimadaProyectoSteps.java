@@ -47,7 +47,7 @@ public class CalcularDuracionEstimadaProyectoSteps extends BaseCucumber {
     public void seAgregaUnaTareaAlProyectoConHorasEstimadas(Integer estimatedHours) {
         taskBuilder.createTask(
             projectBuilder.getProject().getId(),
-            "Tarea Alpha",
+            "Tarea Gamma",
             "IN_PROGRESS",
             "1001",
             estimatedHours.toString(),

@@ -120,6 +120,7 @@ class MapperTest {
         
         ProjectSummaryResponse res = projectMapper.toSummary(p);
         assertEquals("P", res.getName());
+        assertEquals(ProjectType.DEVELOPMENT, res.getType());
         assertTrue(res.getTagNames().contains("test"));
 
         List<ProjectSummaryResponse> list = projectMapper.toSummaryList(Collections.singletonList(p));

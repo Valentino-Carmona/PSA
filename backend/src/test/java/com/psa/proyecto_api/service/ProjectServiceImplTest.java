@@ -6,6 +6,7 @@ import com.psa.proyecto_api.dto.request.UpdateProjectRequest;
 import com.psa.proyecto_api.dto.response.ProjectResponse;
 import com.psa.proyecto_api.dto.response.ProjectSummaryResponse;
 import com.psa.proyecto_api.exception.ProjectNotFoundException;
+import com.psa.proyecto_api.exception.ResourceConflictException;
 import com.psa.proyecto_api.mapper.ProjectMapper;
 import com.psa.proyecto_api.model.Project;
 import com.psa.proyecto_api.model.Tag;
@@ -68,6 +69,8 @@ class ProjectServiceImplTest {
     @Test
     void createProject_ReturnsProjectResponse() {
         CreateProjectRequest request = new CreateProjectRequest();
+        request.setName("Test Project");
+        when(projectRepository.existsByNameIgnoreCase("Test Project")).thenReturn(false);
         when(projectMapper.toEntity(request)).thenReturn(project);
         when(projectRepository.save(project)).thenReturn(project);
         when(projectMapper.toResponse(project)).thenReturn(projectResponse);
@@ -80,6 +83,16 @@ class ProjectServiceImplTest {
     }
 
     @Test
+    void createProject_WhenDuplicateName_ThrowsResourceConflictException() {
+        CreateProjectRequest request = new CreateProjectRequest();
+        request.setName("Test Project");
+        when(projectRepository.existsByNameIgnoreCase("Test Project")).thenReturn(true);
+
+        assertThrows(ResourceConflictException.class, () -> projectService.createProject(request));
+        verify(projectRepository, never()).save(any());
+    }
+
+    @Test
     void updateProject_WhenExists_ReturnsUpdatedResponse() {
         UpdateProjectRequest request = new UpdateProjectRequest();
         when(projectRepository.findById(1L)).thenReturn(Optional.of(project));
@@ -89,8 +102,36 @@ class ProjectServiceImplTest {
         ProjectResponse result = projectService.updateProject(1L, request);
 
         assertNotNull(result);
+        verify(projectRepository, never()).existsByNameIgnoreCaseAndIdNot(any(), any());
         verify(projectMapper).updateEntity(project, request);
         verify(projectRepository).save(project);
+    }
+
+    @Test
+    void updateProject_WhenNewNameIsUnique_ReturnsUpdatedResponse() {
+        UpdateProjectRequest request = new UpdateProjectRequest();
+        request.setName("Updated Project");
+        when(projectRepository.findById(1L)).thenReturn(Optional.of(project));
+        when(projectRepository.existsByNameIgnoreCaseAndIdNot("Updated Project", 1L)).thenReturn(false);
+        when(projectRepository.save(project)).thenReturn(project);
+        when(projectMapper.toResponse(project)).thenReturn(projectResponse);
+
+        ProjectResponse result = projectService.updateProject(1L, request);
+
+        assertNotNull(result);
+        verify(projectMapper).updateEntity(project, request);
+        verify(projectRepository).save(project);
+    }
+
+    @Test
+    void updateProject_WhenDuplicateName_ThrowsResourceConflictException() {
+        UpdateProjectRequest request = new UpdateProjectRequest();
+        request.setName("Existing Project");
+        when(projectRepository.findById(1L)).thenReturn(Optional.of(project));
+        when(projectRepository.existsByNameIgnoreCaseAndIdNot("Existing Project", 1L)).thenReturn(true);
+
+        assertThrows(ResourceConflictException.class, () -> projectService.updateProject(1L, request));
+        verify(projectRepository, never()).save(any());
     }
 
     @Test

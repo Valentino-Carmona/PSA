@@ -14,7 +14,11 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     
     // Consultas básicas por proyecto
     List<Task> findAll();
-    List<Task> findByProjectId(Long projectId);    
+    List<Task> findByProjectId(Long projectId);
+
+    // Verificar unicidad de nombre dentro de un proyecto
+    boolean existsByProjectIdAndNameIgnoreCase(Long projectId, String name);
+    boolean existsByProjectIdAndNameIgnoreCaseAndIdNot(Long projectId, String name, Long id);
     
     // Consultas por estado
     List<Task> findByStatus(TaskStatus status);

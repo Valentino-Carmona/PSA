@@ -6,6 +6,7 @@ import com.psa.proyecto_api.dto.request.UpdateProjectRequest;
 import com.psa.proyecto_api.dto.response.ProjectResponse;
 import com.psa.proyecto_api.dto.response.ProjectSummaryResponse;
 import com.psa.proyecto_api.exception.ProjectNotFoundException;
+import com.psa.proyecto_api.exception.ResourceConflictException;
 import com.psa.proyecto_api.model.Project;
 import com.psa.proyecto_api.model.Tag;
 import com.psa.proyecto_api.model.enums.ProjectStatus;
@@ -34,9 +35,13 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     public ProjectResponse createProject(CreateProjectRequest request) {
+        if (projectRepository.existsByNameIgnoreCase(request.getName())) {
+            throw new ResourceConflictException(
+                "Ya existe un proyecto con el nombre '" + request.getName() + "'. El nombre debe ser único."
+            );
+        }
         Project project = projectMapper.toEntity(request);
         project = projectRepository.save(project);
-        
         return projectMapper.toResponse(project);
     }
 
@@ -44,6 +49,12 @@ public class ProjectServiceImpl implements ProjectService {
     public ProjectResponse updateProject(Long id, UpdateProjectRequest request) {
         Project project = projectRepository.findById(id)
                 .orElseThrow(() -> new ProjectNotFoundException(id));
+        if (request.getName() != null
+                && projectRepository.existsByNameIgnoreCaseAndIdNot(request.getName(), id)) {
+            throw new ResourceConflictException(
+                "Ya existe un proyecto con el nombre '" + request.getName() + "'. El nombre debe ser único."
+            );
+        }
         projectMapper.updateEntity(project, request);
         project = projectRepository.save(project);
         return projectMapper.toResponse(project);
